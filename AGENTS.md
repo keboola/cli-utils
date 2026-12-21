@@ -17,6 +17,13 @@ All commands are run through `docker compose run --rm app php cli.php <command>`
 iterating locally). There is no native/host PHP toolchain assumed — Docker is the primary
 workflow described in [README.md](README.md).
 
+Run everything from the repository root.
+
+- First-time setup: `cp .env.dist .env && docker compose build app` (`docker compose run` fails without
+  `.env`; the empty values are enough for everything except `manage:mass-project-remove-expiration`)
+- **Run all fast checks (code style, phpstan, tests):**
+  `docker compose build app && docker compose run --rm app composer check`. The `app` image contains
+  a copy of the code, so rebuild it after every change or the checks run against old code.
 - Build the image: `docker compose build app` (or `dev` for the dev image with a bind mount)
 - Install/update dependencies: `docker compose run --rm dev composer install`
 - Run a CLI command: `docker compose run --rm app php cli.php <command> [args]`
@@ -29,11 +36,47 @@ workflow described in [README.md](README.md).
 - Auto-fix code style: `docker compose run --rm app ./vendor/bin/phpcbf --standard=psr2 -n .` (or `composer phpcbf` for `src/` only)
 
 CI (`.github/workflows/build.yaml`) runs codestyle, phpstan, and tests on every push in exactly
-that order, then tags/pushes the Docker image on tag builds. Keep changes passing all three
-before considering a change done.
+that order, then tags/pushes the Docker image on tag builds. `composer check` runs the same three.
 
 If working outside Docker (host PHP 8.3 + composer available), the same composer scripts and
 `php cli.php` invocations work directly without the `docker compose run --rm app` prefix.
+
+## Definition of done
+
+- While iterating: run the test file or the single check that covers what you are changing.
+- Docs-only change: check that the commands and links you touched are correct.
+- Any change to code, dependencies or configuration: the full `composer check` passes before handoff.
+- Change to a command that writes or deletes: also add or update tests for its selection logic where
+  it can be tested with fakes, and state in the PR what dry-run and `--force` do.
+- In the handoff, list the commands you ran with their results, and what you did not test.
+
+## Boundaries
+
+These rules follow the impact of an action and apply to every agent and tool.
+
+- **Always allowed:** read code, edit files on a feature branch, build the image, run `composer check`.
+- **Ask a person first:** run any command against a real Keboola stack, even as a dry-run (it needs a
+  real token, and not every command has a dry-run); add or upgrade a dependency; change CI,
+  `CODEOWNERS` or `phpstan-baseline.neon`; delete, skip or weaken an existing test; post outside the
+  PR you are working on.
+- **Only on a person's explicit instruction for that specific action:** run a command with `--force`,
+  or one that writes without a dry-run, against a real stack; delete remote data or branches; merge
+  a PR; push a tag or publish a release.
+- **Never:** approve a PR, push directly to `main`, or put tokens in code, docs, commits, PRs or logs.
+
+Sign PR comments and reviews that an agent writes, for example with `_Written by <agent name>_`.
+They are posted under a person's account, so nothing else tells them apart.
+
+## Release
+
+There is no deployment to stacks: engineers run the published Docker image. A person decides on the
+release and pushes a version tag (e.g. `3.0.0`). The tag build in `.github/workflows/build.yaml` runs
+the checks and pushes `keboola/cli-utils:<tag>` to Docker Hub. **Every** pushed tag, including a
+`dev-*` one, also moves `keboola/cli-utils:latest`. To go back, use an older version tag of the image.
+
+## Runbooks
+
+- [Orchestrator to flow migration](docs/flow-migration-runbook.md)
 
 ## Architecture
 
