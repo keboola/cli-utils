@@ -40,6 +40,11 @@
         "phpstan": "phpstan analyse --memory-limit=512M",
         "phpcs": "phpcs --standard=PSR2 -n src/",
         "phpcbf": "phpcbf --standard=PSR2 -n src/",
-        "tests": "phpunit"
+        "tests": "phpunit",
+        "check": [
+            "phpcs --standard=psr2 --ignore=vendor -n .",
+            "@phpstan",
+            "@tests"
+        ]
     }
 }
