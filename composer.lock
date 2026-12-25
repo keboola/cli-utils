@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b68f7e3e6341494d50e2a14869814741",
+    "content-hash": "dafbbc6196af00abe3020b9cdb652257",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -1295,16 +1295,16 @@
         },
         {
             "name": "keboola/php-datatypes",
-            "version": "8.2.0",
+            "version": "9.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/keboola/php-datatypes.git",
-                "reference": "21d4d87f6439102b946a1ee45d83a59babff917d"
+                "reference": "6c449ef1558d7e88544bcdb00d02667c0372b4e0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/keboola/php-datatypes/zipball/21d4d87f6439102b946a1ee45d83a59babff917d",
-                "reference": "21d4d87f6439102b946a1ee45d83a59babff917d",
+                "url": "https://api.github.com/repos/keboola/php-datatypes/zipball/6c449ef1558d7e88544bcdb00d02667c0372b4e0",
+                "reference": "6c449ef1558d7e88544bcdb00d02667c0372b4e0",
                 "shasum": ""
             },
             "require": {
@@ -1337,9 +1337,9 @@
             "description": "PHP datatypes for databases",
             "support": {
                 "issues": "https://github.com/keboola/php-datatypes/issues",
-                "source": "https://github.com/keboola/php-datatypes/tree/8.2.0"
+                "source": "https://github.com/keboola/php-datatypes/tree/9.0.0"
             },
-            "time": "2025-08-27T11:12:26+00:00"
+            "time": "2026-01-04T18:56:30+00:00"
         },
         {
             "name": "keboola/sandboxes-service-api-client",
