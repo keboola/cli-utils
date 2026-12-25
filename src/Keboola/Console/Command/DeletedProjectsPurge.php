@@ -50,7 +50,7 @@ class DeletedProjectsPurge extends Command
         ]);
 
         if (strtoupper(trim($projectIds)) === 'ALL') {
-            $projectIds = $this->fetchAllDeletedProjectIds($client, $output);
+            $projectIds = (new DeletedProjectIdsFetcher($client))->fetchNotPurged($output);
             $output->writeln(sprintf('Found %d not yet purged deleted project(s).', count($projectIds)));
         } else {
             $projectIds = array_filter(explode(',', $projectIds), 'is_numeric');
@@ -67,42 +67,6 @@ class DeletedProjectsPurge extends Command
         }
 
         return 0;
-    }
-
-    /**
-     * @return int[]
-     */
-    private function fetchAllDeletedProjectIds(Client $client, OutputInterface $output): array
-    {
-        $projectIds = [];
-        $limit = 100;
-        $offset = 0;
-
-        do {
-            $output->writeln(sprintf('Fetching deleted projects (offset %d)...', $offset));
-            $deletedProjects = $client->listDeletedProjects([
-                'limit' => $limit,
-                'offset' => $offset,
-            ]);
-
-            foreach ($deletedProjects as $deletedProject) {
-                assert(is_array($deletedProject));
-                if (($deletedProject['isPurged'] ?? false) === true) {
-                    continue;
-                }
-                $projectIds[] = (int) $deletedProject['id'];
-            }
-
-            $output->writeln(sprintf(
-                ' - got %d project(s), %d not yet purged so far',
-                count($deletedProjects),
-                count($projectIds),
-            ));
-
-            $offset += $limit;
-        } while (count($deletedProjects) === $limit);
-
-        return $projectIds;
     }
 
     private function purgeProject(

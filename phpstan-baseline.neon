@@ -181,7 +181,7 @@ parameters:
 			path: src/Keboola/Console/Command/DeleteOrganizationOwnerlessWorkspaces.php
 
 		-
-			message: '#^Parameter \$storageToken of class Keboola\\SandboxesServiceApiClient\\Apps\\AppsApiClient constructor expects non\-empty\-string, mixed given\.$#'
+			message: '#^Parameter \$storageToken of class Keboola\\SandboxesServiceApiClient\\Apps\\AppsApiClient constructor expects Keboola\\ApiClientBase\\Auth\\RequestAuthenticatorInterface\|non\-empty\-string, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Keboola/Console/Command/DeleteOrganizationOwnerlessWorkspaces.php
@@ -267,12 +267,6 @@ parameters:
 		-
 			message: '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\.$#'
 			identifier: foreach.nonIterable
-			count: 1
-			path: src/Keboola/Console/Command/DescribeOrganizationWorkspaces.php
-
-		-
-			message: '#^Cannot access offset ''email'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
 			path: src/Keboola/Console/Command/DescribeOrganizationWorkspaces.php
 
@@ -417,7 +411,7 @@ parameters:
 		-
 			message: '#^Cannot access offset ''id'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 4
+			count: 2
 			path: src/Keboola/Console/Command/MigrateDataAppsOrchestratorTasks.php
 
 		-
@@ -651,7 +645,7 @@ parameters:
 		-
 			message: '#^Cannot access offset ''id'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
+			count: 1
 			path: src/Keboola/Console/Command/ProjectsAddFeature.php
 
 		-
@@ -681,7 +675,7 @@ parameters:
 		-
 			message: '#^Cannot access offset ''id'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
+			count: 1
 			path: src/Keboola/Console/Command/ProjectsAddFeatureConditionally.php
 
 		-
@@ -705,7 +699,7 @@ parameters:
 		-
 			message: '#^Cannot access offset ''id'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 3
+			count: 1
 			path: src/Keboola/Console/Command/ProjectsRemoveFeature.php
 
 		-
@@ -745,12 +739,6 @@ parameters:
 			path: src/Keboola/Console/Command/ProjectsRemoveFeature.php
 
 		-
-			message: '#^Parameter \#3 \$projectInfo of method Keboola\\Console\\Command\\ProjectsRemoveFeature\:\:removeFeatureFromProject\(\) expects array\<string, mixed\>, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Keboola/Console/Command/ProjectsRemoveFeature.php
-
-		-
 			message: '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\.$#'
 			identifier: foreach.nonIterable
 			count: 1
@@ -781,12 +769,6 @@ parameters:
 			path: src/Keboola/Console/Command/RemoveUserFromOrganizationProjects.php
 
 		-
-			message: '#^Parameter \#2 \$projectUsers of method Keboola\\Console\\Command\\RemoveUserFromOrganizationProjects\:\:isUserInProject\(\) expects array\<int, array\<string, mixed\>\>, array\<string, mixed\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Keboola/Console/Command/RemoveUserFromOrganizationProjects.php
-
-		-
 			message: '#^Parameter \#2 \$userEmailOrId of method Keboola\\ManageApi\\Client\:\:removeUserFromProject\(\) expects int\|string, mixed given\.$#'
 			identifier: argument.type
 			count: 1
@@ -807,13 +789,13 @@ parameters:
 		-
 			message: '#^Cannot access offset ''id'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 6
+			count: 3
 			path: src/Keboola/Console/Command/UpdateDataRetention.php
 
 		-
 			message: '#^Cannot access offset ''name'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
+			count: 1
 			path: src/Keboola/Console/Command/UpdateDataRetention.php
 
 		-
@@ -838,12 +820,6 @@ parameters:
 			message: '#^Parameter \#2 \.\.\.\$values of function sprintf expects bool\|float\|int\|string\|null, mixed given\.$#'
 			identifier: argument.type
 			count: 2
-			path: src/Keboola/Console/Command/UpdateDataRetention.php
-
-		-
-			message: '#^Parameter \#3 \$projectInfo of method Keboola\\Console\\Command\\UpdateDataRetention\:\:updateProjectDataRetention\(\) expects array\<string, mixed\>, mixed given\.$#'
-			identifier: argument.type
-			count: 1
 			path: src/Keboola/Console/Command/UpdateDataRetention.php
 
 		-

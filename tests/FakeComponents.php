@@ -39,7 +39,10 @@ class FakeComponents extends Components
         return $this->configsByComponent[$options->getComponentId()] ?? [];
     }
 
-    public function getConfiguration($componentId, $configurationId)
+    /**
+     * @param array<string, mixed> $requestOptions
+     */
+    public function getConfiguration($componentId, $configurationId, array $requestOptions = [])
     {
         $this->getConfigurationCalls++;
         $key = $componentId . '/' . $configurationId;
